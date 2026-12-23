@@ -1,5 +1,6 @@
 
 import math
+import os
 
 
 def forward(
@@ -32,3 +33,13 @@ def integrate_pose(
     )
 
     return x_new, y_new, theta_new
+
+def saturate(v_left: float, v_right: float, v_max: float) -> tuple[float, float]:
+    """Skalakan kedua roda secara proporsional agar tidak melebihi v_max.
+    Rasio kiri/kanan dipertahankan sehingga arah belok robot tidak berubah.
+    """
+    peak = max(abs(v_left), abs(v_right))
+    if peak <= v_max:
+        return v_left, v_right
+    k = v_max / peak
+    return v_left * k, v_right * k
