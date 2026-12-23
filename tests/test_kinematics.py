@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from diffdrive.kinematics import forward, integrate_pose
+from diffdrive.kinematics import forward, integrate_pose, inverse
 
 L = 0.5
 
@@ -30,3 +30,8 @@ def test_integrasi_seperempat_lingkaran():
     assert x == pytest.approx(1.0)
     assert y == pytest.approx(0.0)
     assert theta == pytest.approx(math.pi / 2.0)
+
+def test_inverse_kebalikan_forward():
+    vl, vr = inverse(0.4, 0.8, L)
+    v, w = forward(vl, vr, L)
+    assert (v, w) == (pytest.approx(0.4), pytest.approx(0.8))
